@@ -1,0 +1,29 @@
+FARMDIRECT HUB LICENCE
+
+Copyright (c) 2026 the seller named on your purchase receipt. All rights reserved.
+
+1. What you bought. One licence key lets one deployment (one Supabase project) run
+   FarmDirect Hub for one marketplace operator, including commercial use and your own
+   branding. Each further marketplace or Supabase project needs its own key.
+
+2. Moving the key. Release it first (npm run licence -- --release). The licence server
+   allows 3 moves in 30 days.
+
+3. What you may do. Run it on your own accounts, change its settings, wording, design
+   and code for your own use.
+
+4. What you may not do. Sell, share, publish or give away the software or your key;
+   remove or bypass the licence check; offer it to others as a hosted service without
+   a separate agreement.
+
+5. Payments, escrow and compliance. The software records orders and escrow states; it
+   does not hold money. You are responsible for your payment-provider agreements (for
+   example bKash), for your users' data, for consumer and agricultural trading rules
+   where you operate, and for resolving disputes between your users.
+
+6. Updates and support. Updates and support for the period and level of the tier you
+   bought, as shown on the product page at the time of purchase (12 months of updates
+   if no tier is stated).
+
+7. Refunds. As stated in the refund policy on the product page. A refunded key stops
+   new builds at their next check; a site that is already deployed keeps running.

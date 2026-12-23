@@ -4,8 +4,7 @@ import { BuyerRfqPanel } from "@/features/rfq/components/BuyerRfqPanel";
 import { FarmerRfqBoard } from "@/features/rfq/components/FarmerRfqBoard";
 
 export default function RfqPage() {
-  const { user } = useAuth();
-  const role = user?.user_metadata?.role;
+  const { user, role: effectiveRole } = useAuth();
 
   return (
     <main className="container max-w-3xl space-y-6 py-24">

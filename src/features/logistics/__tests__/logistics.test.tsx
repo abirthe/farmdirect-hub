@@ -17,7 +17,7 @@ const mockShipment: Shipment = {
   order_id: "00000000-0000-4000-8000-000000000002",
   carrier_name: "RedX Agro Freight",
   tracking_number: "AGRO-3PL-98FA2B",
-  driver_name: "Kabir Hossain",
+  driver_name: "Kabir Uddin",
   vehicle_plate: "DHAKA-METRO-44",
   status: "IN_TRANSIT",
   current_lat: 23.2145,
@@ -69,9 +69,15 @@ describe("LogisticsTracker Component", () => {
     expect(await screen.findByText("AGRO-3PL-98FA2B")).toBeTruthy();
     expect(screen.getByText("RedX Agro Freight")).toBeTruthy();
     expect(screen.getByText("Freight picked up at farm depot")).toBeTruthy();
-    expect(screen.getByText("Simulate GPS Telemetry Ping")).toBeTruthy();
+    expect(screen.queryByText("Send test position")).toBeNull();
+  });
 
-    fireEvent.click(screen.getByText("Simulate GPS Telemetry Ping"));
+  it("shows the test position button only when demo tools are on", async () => {
+    vi.stubEnv("VITE_ENABLE_DEMO_TOOLS", "true");
+    vi.mocked(api.fetchShipmentByOrder).mockResolvedValue(mockShipment);
+    wrap(<LogisticsTracker orderId="00000000-0000-4000-8000-000000000002" isFarmerOrAdmin={true} />);
+    fireEvent.click(await screen.findByText("Send test position"));
     await waitFor(() => expect(api.updateShipmentTelemetry).toHaveBeenCalled());
+    vi.unstubAllEnvs();
   });
 });

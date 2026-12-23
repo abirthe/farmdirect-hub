@@ -180,14 +180,17 @@ export function IoTTelemetryPanel({ cycleId }: { cycleId: string }) {
                   <span className="flex items-center gap-1 text-[11px] font-mono text-muted-foreground">
                     <Battery className="h-3.5 w-3.5 text-emerald-500" /> {d.battery_level}%
                   </span>
-                  <Button size="sm"
-                    variant="outline"
-                    className="hover-lift h-7 text-[11px] gap-1"
-                    disabled={ingest.isPending}
-                    onClick={() => onSimulatePing(d.device_serial)}
-                  >
-                    <Radio className="h-3 w-3 text-primary animate-pulse" /> Ping Telemetry
-                  </Button>
+                  {/* Writes a random test reading: only when VITE_ENABLE_DEMO_TOOLS=true (never in production) */}
+                  {import.meta.env.VITE_ENABLE_DEMO_TOOLS === "true" && (
+                    <Button size="sm"
+                      variant="outline"
+                      className="hover-lift h-7 text-[11px] gap-1"
+                      disabled={ingest.isPending}
+                      onClick={() => onSimulatePing(d.device_serial)}
+                    >
+                      <Radio className="h-3 w-3 text-primary animate-pulse" /> Send test reading
+                    </Button>
+                  )}
                 </div>
               </div>
             ))}

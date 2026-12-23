@@ -1,6 +1,6 @@
 // Presentational card component for individual marketplace crop listings.
 import { Link } from "react-router-dom";
-import { ShieldCheck, MapPin, Star, TrendingUp, ArrowRight } from "lucide-react";
+import { MapPin, User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -18,11 +18,7 @@ export interface MarketplaceListingItem {
   floorPrice: number;
   status: string;
   statusType: string;
-  ndvi: number;
-  buyers: number;
   quality: string;
-  verified: boolean;
-  rating: number;
 }
 
 const statusColor: Record<string, string> = {
@@ -45,7 +41,6 @@ export function MarketplaceCard({ listing }: { listing: MarketplaceListingItem }
             <div>
               <div className="flex items-center gap-1.5">
                 <p className="font-black text-lg leading-none">{listing.crop}</p>
-                {listing.verified && <ShieldCheck className="h-4 w-4 text-primary" />}
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">{listing.quality}</p>
             </div>
@@ -63,8 +58,8 @@ export function MarketplaceCard({ listing }: { listing: MarketplaceListingItem }
             {listing.location}
           </div>
           <div className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-            <span>{listing.rating} · {listing.farmer}</span>
+            <User className="h-3 w-3 shrink-0" />
+            <span>{listing.farmer}</span>
           </div>
         </div>
 
@@ -73,7 +68,7 @@ export function MarketplaceCard({ listing }: { listing: MarketplaceListingItem }
           {[
             { label: "Area", value: listing.area },
             { label: "Quantity", value: listing.qty },
-            { label: "NDVI", value: `${listing.ndvi}×` },
+            { label: "Grade", value: listing.quality },
           ].map((m) => (
             <div key={m.label} className="rounded-xl border border-border/60 bg-background/70 p-2 text-center">
               <p className="text-[10px] text-muted-foreground uppercase tracking-[0.1em]">{m.label}</p>
@@ -90,10 +85,6 @@ export function MarketplaceCard({ listing }: { listing: MarketplaceListingItem }
               <CurrencyDisplay amount={listing.floorPrice} />
               <span className="text-sm font-normal text-muted-foreground">/t</span>
             </p>
-            <div className="flex items-center gap-1 text-xs text-muted-foreground mt-0.5">
-              <TrendingUp className="h-3 w-3 text-green-500" />
-              {listing.buyers} buyers interested
-            </div>
           </div>
           <Button asChild size="sm" className="hover-lift rounded-full gap-1.5 shrink-0">
             <Link to={`/marketplace/${listing.id}`}>

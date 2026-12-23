@@ -56,11 +56,11 @@ const ProfileSettings = () => {
   };
   const [saved, setSaved] = useState(false);
   const [profile, setProfile] = useState({
-    name: user?.user_metadata?.full_name || "Rafiqul Islam",
-    email: user?.email || "user@agrodirect.farm",
-    phone: "+880 1712 345678",
-    location: "Bogra, Rajshahi Division, Bangladesh",
-    bio: "Smallholder maize and wheat farmer with experience in the Padma River basin.",
+    name: user?.user_metadata?.full_name || "",
+    email: user?.email || "",
+    phone: "",
+    location: "",
+    bio: "",
   });
 
   useEffect(() => {
@@ -260,7 +260,7 @@ const ProfileSettings = () => {
                 {["Current password", "New password", "Confirm new password"].map(label => (
                   <div key={label} className="space-y-2">
                     <Label className="text-sm font-semibold">{label}</Label>
-                    <Input type="password" placeholder="••••••••" className="h-12 rounded-xl border-border/60" />
+                    <Input type="password" placeholder="Current password" className="h-12 rounded-xl border-border/60" />
                   </div>
                 ))}
                 <Button className="hover-lift rounded-full gap-2">

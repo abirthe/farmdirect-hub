@@ -7,6 +7,11 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    env: {
+      VITE_SUPABASE_URL: "https://test-placeholder.supabase.co",
+      VITE_SUPABASE_ANON_KEY: "test-placeholder-anon-key",
+      VITE_FEATURES: "all",
+    },
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },

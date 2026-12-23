@@ -1,6 +1,7 @@
 -- Migration: Complete Manual bKash Escrow Payment Engine following /payment-flow
 -- Rules:
--- 1. Designated official bKash Merchant/Personal Escrow Number: 01580382868
+-- 1. The bKash escrow number is the operator's own; set it once with:
+--    ALTER DATABASE postgres SET app.bkash_escrow_number = '01XXXXXXXXX';
 -- 2. Buyer submits TrxID through submit_bkash_payment RPC; enforces format validation & uniqueness constraint.
 -- 3. Transition to PAYMENT_SUBMITTED.
 -- 4. Admin verifies TrxID via verify_bkash_payment RPC, transitioning order to ESCROW_LOCKED.
@@ -90,7 +91,7 @@ BEGIN
     p_order_id,
     jsonb_build_object(
       'method', 'BKASH',
-      'escrow_number', '01580382868',
+      'escrow_number', coalesce(current_setting('app.bkash_escrow_number', true), ''),
       'sender', v_clean_phone,
       'trx_id', v_clean_trx,
       'amount', v_order.total_price

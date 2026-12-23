@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { CurrencyDisplay } from "@/components/ui/currency-display";
 import { CheckCircle2, XCircle, Clock, ShieldCheck, Phone, Hash, Loader2 } from "lucide-react";
+import { BKASH_NUMBER } from "@/lib/platform";
 
 interface PendingPaymentOrder {
   id: string;
@@ -88,7 +89,7 @@ export function AdminBkashPaymentVerification() {
               bKash Escrow Payment Queue
             </CardTitle>
             <CardDescription>
-              Designated platform payment recipient: <span className="font-mono font-bold text-foreground">01580382868</span> (bKash)
+              Designated platform payment recipient: <span className="font-mono font-bold text-foreground">{BKASH_NUMBER || "not set (VITE_BKASH_NUMBER)"}</span> (bKash)
             </CardDescription>
           </div>
           <Button variant="outline" size="sm" onClick={fetchPendingPayments} disabled={loading} className="hover-lift rounded-full">

@@ -30,6 +30,7 @@ const Marketplace = () => {
   const [priceRange, setPriceRange] = useState([0, 1000]);
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "map">("grid");
+  const [sortBy, setSortBy] = useState("newest");
 
   const { role, isAdmin } = useAuth();
   const navigate = useNavigate();
@@ -46,6 +47,18 @@ const Marketplace = () => {
     return map[cropType?.toLowerCase()] || "📦";
   };
 
+  // Map pins come from the farm's mapped boundary; farms without one are left off the map.
+  const centroid = (coords: unknown): { lat: number | null; lng: number | null } => {
+    const pts = (Array.isArray(coords) ? coords : []).filter(
+      (p): p is [number, number] => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]),
+    );
+    if (!pts.length) return { lat: null, lng: null };
+    return {
+      lat: pts.reduce((a, p) => a + p[0], 0) / pts.length,
+      lng: pts.reduce((a, p) => a + p[1], 0) / pts.length,
+    };
+  };
+
   const dynamicListings = dbListings.map(d => ({
     id: d.id,
     crop: d.crop_cycles?.crop_type || "Unknown Crop",
@@ -53,13 +66,14 @@ const Marketplace = () => {
     farmName: d.crop_cycles?.farms?.farm_name || "Unknown Farm",
     farmer: d.crop_cycles?.farms?.users?.full_name || "Unknown Farmer",
     location: d.crop_cycles?.farms?.location_name || "Unverified Location",
-    lat: 24.8480, lng: 89.3730,
+    ...centroid(d.crop_cycles?.farms?.boundary_coordinates),
     area: `${d.crop_cycles?.farms?.total_hectares || 0} ha`,
     qty: `${d.quantity_tons} t`,
     floorPrice: d.floor_price_per_ton,
     status: d.status === 'ACTIVE' ? "Ready now" : "Upcoming",
     statusType: d.status === 'ACTIVE' ? "ready" : "upcoming",
-    ndvi: 1.0, buyers: 0, quality: d.quality_grade || "Pending", verified: true, rating: 5.0
+    quality: d.quality_grade || "Ungraded",
+    createdAt: d.created_at ? Date.parse(d.created_at) : 0,
   }));
 
   const filtered = dynamicListings.filter(l => {
@@ -70,6 +84,12 @@ const Marketplace = () => {
     const matchPrice = l.floorPrice >= priceRange[0] && l.floorPrice <= priceRange[1];
     return matchSearch && matchCrop && matchPrice;
   });
+
+  const sorted = [...filtered].sort((a, b) =>
+    sortBy === "price-low" ? a.floorPrice - b.floorPrice
+    : sortBy === "price-high" ? b.floorPrice - a.floorPrice
+    : b.createdAt - a.createdAt,
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -90,7 +110,11 @@ const Marketplace = () => {
             </p>
           </div>
           <div className="mt-8 grid grid-cols-3 gap-3 max-w-lg">
-            {[{ label: "Active listings", v: "148" }, { label: "Verified farmers", v: "312" }, { label: "Avg price uplift", v: "+27%" }].map(s => (
+            {[
+              { label: "Listings", v: loading ? "…" : String(dynamicListings.length) },
+              { label: "Farms", v: loading ? "…" : String(new Set(dynamicListings.map(l => l.farmName)).size) },
+              { label: "Crops", v: loading ? "…" : String(new Set(dynamicListings.map(l => l.crop)).size) },
+            ].map(s => (
               <div key={s.label} className="glass-panel px-4 py-3 text-white text-center group transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <p className="text-2xl font-black text-white transition-transform group-hover:scale-105">{s.v}</p>
                 <p className="text-[10px] uppercase tracking-[0.16em] text-white/70 mt-1">{s.label}</p>
@@ -199,12 +223,11 @@ const Marketplace = () => {
               </Button>
             </div>
             
-            <Select>
-              <SelectTrigger className="h-10 w-[160px] rounded-full border-border/60 text-sm">
-                <SelectValue placeholder="Sort: Most buyers" />
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger className="h-10 w-[180px] rounded-full border-border/60 text-sm" aria-label="Sort listings">
+                <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="buyers">Most buyers</SelectItem>
                 <SelectItem value="price-low">Price: Low to high</SelectItem>
                 <SelectItem value="price-high">Price: High to low</SelectItem>
                 <SelectItem value="newest">Newest first</SelectItem>
@@ -216,10 +239,10 @@ const Marketplace = () => {
         {/* View Layouts */}
         {viewMode === "map" ? (
           <MapView 
-            locations={filtered.map(l => ({
+            locations={sorted.filter(l => l.lat !== null && l.lng !== null).map(l => ({
               id: l.id,
-              lat: l.lat,
-              lng: l.lng,
+              lat: l.lat as number,
+              lng: l.lng as number,
               title: l.farmName,
               crop: l.crop,
               price: l.floorPrice
@@ -230,7 +253,7 @@ const Marketplace = () => {
           />
         ) : (
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((listing) => (
+            {sorted.map((listing) => (
               <MarketplaceCard key={listing.id} listing={listing} />
             ))}
           </div>
@@ -240,7 +263,7 @@ const Marketplace = () => {
           <div className="py-20 text-center space-y-3">
             <p className="text-4xl">{loading ? <><ArrowRight className="h-6 w-6 animate-spin mx-auto text-primary" /></> : "🌿"}</p>
             <p className="font-semibold">{loading ? "Loading live data..." : "No listings found"}</p>
-            <p className="text-muted-foreground text-sm">{loading ? "Synchronizing with decentralized ledger." : "Try adjusting your search or filters."}</p>
+            <p className="text-muted-foreground text-sm">{loading ? "Loading listings…" : "Try adjusting your search or filters."}</p>
           </div>
         )}
       </div>

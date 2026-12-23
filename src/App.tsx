@@ -1,3 +1,4 @@
+import { featureOn } from "@/lib/features";
 import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -21,6 +22,7 @@ const Marketplace = lazy(() => import("./pages/Marketplace"));
 const ListingDetail = lazy(() => import("./pages/ListingDetail"));
 const EscrowPage = lazy(() => import("./pages/EscrowPage"));
 const About = lazy(() => import("./pages/About"));
+const LegalPage = lazy(() => import("./pages/LegalPage"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const RfqPage = lazy(() => import("./pages/RfqPage"));
 const ForwardContractsPage = lazy(() => import("./pages/ForwardContractsPage"));
@@ -87,11 +89,14 @@ const AppLayout = () => {
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
+            <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+            <Route path="/terms" element={<LegalPage kind="terms" />} />
+            <Route path="/cookies" element={<LegalPage kind="cookies" />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/marketplace" element={<Marketplace />} />
             <Route path="/marketplace/:id" element={<ListingDetail />} />
-            <Route path="/reports" element={<CommodityReportsPage />} />
+            {featureOn("reports") && <Route path="/reports" element={<CommodityReportsPage />} />}
             <Route path="/trace" element={<TraceabilityPage />} />
             <Route path="/trace/:orderId" element={<TraceabilityPage />} />
             
@@ -100,8 +105,8 @@ const AppLayout = () => {
               <Route path="/escrow/:id" element={<EscrowPage />} />
               <Route path="/settings" element={<ProfileSettings />} />
               <Route path="/notifications" element={<Notifications />} />
-              <Route path="/rfq" element={<RfqPage />} />
-              <Route path="/forward" element={<ForwardContractsPage />} />
+              {featureOn("rfq") && <Route path="/rfq" element={<RfqPage />} />}
+              {featureOn("forward") && <Route path="/forward" element={<ForwardContractsPage />} />}
               <Route path="/disputes" element={<DisputesPage />} />
             </Route>
 
@@ -110,13 +115,13 @@ const AppLayout = () => {
               <Route path="/farmer" element={<FarmerDashboard />} />
               <Route path="/farmer/register" element={<FarmRegister />} />
               <Route path="/farmer/yield/:farmId" element={<YieldDetail />} />
-              <Route path="/financing" element={<FinancingPage />} />
+              {featureOn("financing") && <Route path="/financing" element={<FinancingPage />} />}
             </Route>
 
             {/* Buyer-Only Protected Network */}
             <Route element={<ProtectedRoute role="buyer" />}>
               <Route path="/buyer" element={<BuyerDashboard />} />
-              <Route path="/forecasts" element={<DemandForecastPage />} />
+              {featureOn("forecasts") && <Route path="/forecasts" element={<DemandForecastPage />} />}
             </Route>
 
             {/* Admin Routes */}

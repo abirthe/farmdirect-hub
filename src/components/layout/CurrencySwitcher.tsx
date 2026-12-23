@@ -14,9 +14,9 @@ export function CurrencySwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="w-8 h-8 rounded-full" title={`Current: ${currency}`}>
-          <Globe className="h-4 w-4 text-muted-foreground" />
-          <span className="sr-only">Choose currency</span>
+        <Button variant="ghost" size="icon" className="w-8 h-8 rounded-full" title={`Currency: ${currency}`}>
+          <Globe className="h-4 w-4" />
+          <span className="sr-only">Choose currency (now {currency})</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

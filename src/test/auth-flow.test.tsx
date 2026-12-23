@@ -40,13 +40,13 @@ vi.mock("@/contexts/AuthContext", async () => {
 });
 
 describe("Auth Role Derivation (deriveRole)", () => {
-  it("designates md.abirsharif68@gmail.com as admin regardless of metadata", () => {
+  it("has no built-in admin email: the database role decides", () => {
     const user = {
-      email: "md.abirsharif68@gmail.com",
+      email: "owner@example.com",
       user_metadata: { role: "farmer" },
     } as unknown as User;
 
-    expect(deriveRole(user, "FARMER")).toBe("admin");
+    expect(deriveRole(user, "FARMER")).toBe("farmer");
   });
 
   it("designates uppercase ADMIN from database as admin", () => {
@@ -58,13 +58,14 @@ describe("Auth Role Derivation (deriveRole)", () => {
     expect(deriveRole(user, "ADMIN")).toBe("admin");
   });
 
-  it("designates metadata role admin as admin", () => {
+  it("ignores a self-chosen admin role in signup metadata", () => {
     const user = {
       email: "admin@agrodirect.farm",
       user_metadata: { role: "admin" },
     } as unknown as User;
 
-    expect(deriveRole(user, null)).toBe("admin");
+    expect(deriveRole(user, null)).toBe("farmer");
+    expect(deriveRole(user, "BUYER")).toBe("buyer");
   });
 
   it("designates BUYER from database or metadata as buyer", () => {

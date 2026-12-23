@@ -13,13 +13,12 @@ export interface UserProfile {
 
 export function deriveRole(user: User | null, dbRole?: string | null): UserRole {
   if (!user) return 'farmer';
-  const email = (user.email || '').toLowerCase().trim();
   const metaRole = (user.user_metadata?.role || '').toLowerCase().trim();
   const rawDbRole = (dbRole || '').toLowerCase().trim();
 
-  // 1. Designated platform admin superuser
-  if (email === 'md.abirsharif68@gmail.com') return 'admin';
-  if (rawDbRole === 'admin' || metaRole === 'admin') return 'admin';
+  // 1. Platform admin: only ever from the database. Signup metadata is chosen by the
+  // visitor, so it may ask for buyer or farmer but can never grant admin.
+  if (rawDbRole === 'admin') return 'admin';
 
   // 2. Commercial buyer
   if (rawDbRole === 'buyer' || metaRole === 'buyer') return 'buyer';

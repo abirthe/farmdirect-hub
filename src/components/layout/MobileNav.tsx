@@ -13,7 +13,7 @@ const baseMobileNavLinks = [
 
 const mobileAuthLinks = [
   { label: "Sign In", href: "/login", icon: LogIn, variant: "outline" as const },
-  { label: "Get Started", href: "/signup", icon: UserPlus, variant: "default" as const },
+  { label: "Get started", href: "/signup", icon: UserPlus, variant: "default" as const },
 ];
 
 interface MobileNavProps {

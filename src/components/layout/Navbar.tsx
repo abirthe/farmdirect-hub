@@ -1,3 +1,4 @@
+import { pathEnabled } from "@/lib/features";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, Leaf } from "lucide-react";
@@ -52,6 +53,8 @@ const Navbar = () => {
       { label: "Active Escrows", href: "/escrow/demo" },
     ];
   }
+
+  navLinks = navLinks.filter((l) => pathEnabled(l.href));
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
@@ -121,8 +124,15 @@ const Navbar = () => {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <CurrencySwitcher />
+            <div
+              className={cn(
+                "flex items-center gap-1",
+                !scrolled && isLanding ? "[&_button]:text-white [&_button:hover]:bg-white/10" : undefined
+              )}
+            >
+              <ThemeToggle />
+              <CurrencySwitcher />
+            </div>
             
             {/* Authenticated Dashboard Core UI */}
             {session ? (
@@ -139,7 +149,7 @@ const Navbar = () => {
                   <Link to="/login">Sign in</Link>
                 </Button>
                 <Button asChild size="sm" className="hover-lift rounded-full font-semibold">
-                  <Link to="/signup">Get Started</Link>
+                  <Link to="/signup">Get started</Link>
                 </Button>
               </div>
             )}

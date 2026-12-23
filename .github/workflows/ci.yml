@@ -18,8 +18,8 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     env:
-      VITE_SUPABASE_URL: https://alvazacydjlyfdwiwzwo.supabase.co
-      VITE_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFsdmF6YWN5ZGpseWZkd2l3endvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE0ODI5NzYsImV4cCI6MjEwNzA1ODk3Nn0.Ft2UG3nKrFmgUP5XYG65AaAR5gqAZXmrorHnUEle428
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://ci-placeholder.supabase.co' }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'ci-placeholder-anon-key' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -34,10 +34,13 @@ jobs:
         run: npm ci
 
       - name: Lint Code
-        run: npm run lint
+        run: npm run lint && npm run typecheck
 
       - name: Run Tests
         run: npm run test
+
+      - name: Licence client tests
+        run: npm run test:licence
 
       - name: Build Project
         run: npm run build

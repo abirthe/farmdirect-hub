@@ -22,6 +22,21 @@ export function ListingDealCard({
   userRole,
   onRequestSample,
 }: ListingDealCardProps) {
+  const { toast } = useToast();
+  const [suspending, setSuspending] = useState(false);
+
+  const handleSuspendListing = async () => {
+    if (!window.confirm("Take this listing off the marketplace? Buyers will no longer see it.")) return;
+    setSuspending(true);
+    const { error } = await supabase.rpc("admin_suspend_listing", { p_listing_id: listing.id });
+    setSuspending(false);
+    if (error) {
+      toast({ title: "Listing not suspended", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Listing suspended", description: "It no longer appears on the marketplace." });
+    }
+  };
+
   return (
     <Card className="glass-panel hover-lift glass-panel sticky top-24">
       <CardContent className="p-6 space-y-5">

@@ -45,3 +45,10 @@ supabase/.temp/
 *.pem
 *.key
 certs/
+
+# Licence and packaging
+.licence-state.json
+work/
+dist-zip/
+# Seller-only list of personal details the packager must never ship
+sales/private-terms.txt

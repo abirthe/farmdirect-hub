@@ -21,9 +21,9 @@ const loops = [
 ];
 
 const stats = [
-  { label: "Mapped hectares", value: "14.2k" },
-  { label: "Prediction accuracy", value: "±8.6%" },
-  { label: "Farmer price uplift", value: "+27%" },
+  { label: "Every order", value: "Escrow" },
+  { label: "Field mapping", value: "GIS" },
+  { label: "Local payments", value: "bKash" },
 ];
 
 const cockpit = [
@@ -54,7 +54,7 @@ const AgroDirectOverview = () => {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid content-start items-start gap-5 md:grid-cols-3">
           {loops.map(({ icon: Icon, title, text }) => (
             <Card key={title} className="glass-panel hover-lift overflow-hidden">
               <CardHeader className="space-y-5">

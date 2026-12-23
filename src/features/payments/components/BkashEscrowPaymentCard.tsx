@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import { BKASH_NUMBER } from "@/lib/platform";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,7 @@ interface BkashEscrowPaymentModalProps {
   onPaymentSubmitted?: () => void;
 }
 
-const OFFICIAL_BKASH_NUMBER = "01580382868";
+const OFFICIAL_BKASH_NUMBER = BKASH_NUMBER || "Not set up yet";
 
 export function BkashEscrowPaymentCard({
   orderId,
@@ -156,7 +157,8 @@ export function BkashEscrowPaymentCard({
             Submit TrxID to Lock Escrow
           </Button>
 
-          {/* Instant Sandbox PGW Checkout Simulator */}
+          {/* Sandbox simulator: only when VITE_ENABLE_PAYMENT_SIM=true (never in production) */}
+          {import.meta.env.VITE_ENABLE_PAYMENT_SIM === "true" && (
           <div className="pt-2 border-t border-border/40 text-center">
             <Button type="button"
               variant="outline"
@@ -194,6 +196,7 @@ export function BkashEscrowPaymentCard({
               Instant Sandbox Checkout (1-Click Demo)
             </Button>
           </div>
+          )}
         </form>
       </CardContent>
     </Card>

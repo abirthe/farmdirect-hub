@@ -3,24 +3,17 @@ import { Leaf, Target, Users, Globe, ArrowRight, CheckCircle2, Sprout, Map, Tren
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-const milestones = [
-  { year: "2023", title: "The problem identified", text: "Farmers in Rajshahi Division received 35% less than market price for their maize due to middleman chains." },
-  { year: "2024", title: "Research & prototyping", text: "Partnered with 40 smallholder farms to test GIS boundary mapping and yield prediction models." },
-  { year: "2025", title: "Platform launch", text: "Launched AgroDirect with 312 verified farmers and $1.2M in transactions in the first 6 months." },
-  { year: "2026", title: "Scaling across South Asia", text: "Expanding to Nepal, Sri Lanka, and Vietnam. 14,200 hectares now mapped and monitored." },
-];
-
-const team = [
-  { 
-    name: "Abir Hossain", 
-    role: "Founder & AI/ML Engineer", 
-    bio: "As a Computer Science & Engineering student specializing in Artificial Intelligence, Abir builds predictive machine learning models to solve real-world agricultural inequalities. His work bridges the gap between deep tech and grassroots farming." 
-  },
+// The order a trade actually moves through in the software.
+const tradeSteps = [
+  { title: "Farmer lists a harvest", text: "A verified farmer maps the field, records the crop and posts a listing with a floor price per ton." },
+  { title: "Buyer places an order", text: "The buyer orders a quantity and pays by bKash. The payment is held in escrow, not sent to the farmer." },
+  { title: "Admin verifies payment", text: "An administrator checks the bKash transaction ID before the order moves on to delivery." },
+  { title: "Delivery is confirmed", text: "The buyer confirms delivery and the escrow is released. If something is wrong, either side opens a dispute." },
 ];
 
 const values = [
   { icon: Target, title: "Radical transparency", text: "Every price, every fee, every data source is fully visible to all parties." },
-  { icon: Users, title: "Farmer-first design", text: "Every feature is tested with real farmers in the field on low-bandwidth devices." },
+  { icon: Users, title: "Farmer-first design", text: "Screens are built to work on low-bandwidth phones." },
   { icon: Globe, title: "Local impact", text: "We measure success by how much more money reaches the farmer—not platform revenue." },
   { icon: ShieldCheck, title: "Trust through technology", text: "Satellite data, escrow, and quality certs eliminate the need to trust a middleman." },
 ];
@@ -41,7 +34,7 @@ const About = () => {
               We exist to end middleman exploitation in agriculture.
             </h1>
             <p className="text-white/80 text-lg leading-8 max-w-2xl">
-              AgroDirect is a decentralized agriculture platform connecting farmers directly to buyers using satellite intelligence, machine learning forecasting, and escrow-protected trade.
+              AgroDirect connects farmers directly to buyers, with field mapping, yield forecasts and escrow-protected trade.
             </p>
             <div className="flex gap-3">
               <Button asChild variant="hero" size="lg" className="hover-lift rounded-full gap-2">
@@ -55,23 +48,17 @@ const About = () => {
         </div>
       </section>
 
-      {/* Stats Bar */}
+      {/* How a trade works */}
       <div className="border-y border-border/60 bg-card/50">
-        <div className="container py-8">
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-            {[
-              { label: "Hectares mapped", value: "14,200+" },
-              { label: "Verified farmers", value: "312" },
-              { label: "Avg farmer price uplift", value: "+27%" },
-              { label: "Yield prediction accuracy", value: "±8.6%" },
-            ].map(s => (
-              <div key={s.label} className="text-center space-y-1">
-                <p className="text-3xl font-black">{s.value}</p>
-                <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">{s.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <ol className="container grid gap-6 py-10 md:grid-cols-4" aria-label="How a trade works">
+          {tradeSteps.map((step, i) => (
+            <li key={step.title} className="space-y-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-black text-primary-foreground" aria-hidden="true">{i + 1}</span>
+              <p className="font-bold">{step.title}</p>
+              <p className="text-sm leading-6 text-muted-foreground">{step.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
 
       {/* Mission */}
@@ -79,9 +66,9 @@ const About = () => {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="space-y-6">
             <span className="eyebrow">The problem we solve</span>
-            <h2 className="text-gradient-primary text-4xl font-black leading-tight">A farmer earns 35 cents for every dollar of food value they create.</h2>
+            <h2 className="text-gradient-primary text-4xl font-black leading-tight">Middlemen take a large share of what food is worth.</h2>
             <p className="text-muted-foreground leading-7">
-              The average smallholder farmer in Bangladesh receives just 35% of the final sale price of their crop. The remaining 65% is captured by intermediary chains — aggregators, transporters, and wholesale buyers — who exploit information asymmetry.
+              Between the field and the buyer sit aggregators, transporters and wholesalers. Each takes a cut, and the farmer often sells without knowing what the crop is worth.
             </p>
             <p className="text-muted-foreground leading-7">
               AgroDirect eliminates this by giving farmers satellite-grade yield intelligence, fair price discovery, and a direct marketplace where buyers compete for supply before it's even harvested.
@@ -99,8 +86,8 @@ const About = () => {
             {[
               { icon: Map, label: "Map", text: "Boundary capture in minutes, not weeks." },
               { icon: Sprout, label: "Forecast", text: "ML-driven yield predictions per field." },
-              { icon: TrendingUp, label: "Price", text: "Real-time floor pricing, no negotiation games." },
-              { icon: ShieldCheck, label: "Trade", text: "Escrow-protected deals, zero defaults." },
+              { icon: TrendingUp, label: "Price", text: "Farmers set a floor price; buyers see it up front." },
+              { icon: ShieldCheck, label: "Trade", text: "Payment held in escrow until delivery is confirmed." },
             ].map(({ icon: Icon, label, text }) => (
               <div key={label} className="glass-panel hover-lift p-6 space-y-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -137,50 +124,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="section-shell pt-0">
-        <div className="mb-10 space-y-4 max-w-2xl">
-          <span className="eyebrow">Our journey</span>
-          <h2 className="text-gradient-primary text-4xl font-black">From a field observation to a continent-wide platform</h2>
-        </div>
-        <div className="relative ml-4 space-y-0 border-l-2 border-primary/30 pl-8">
-          {milestones.map((m, i) => (
-            <div key={m.year} className="relative pb-10 last:pb-0">
-              <div className="absolute -left-[2.7rem] flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary bg-card text-xs font-black text-primary">
-                {m.year.slice(2)}
-              </div>
-              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground mb-1">{m.year}</p>
-              <h3 className="text-xl font-black">{m.title}</h3>
-              <p className="text-muted-foreground text-sm mt-2 leading-6 max-w-xl">{m.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="section-shell pt-0">
-        <div className="mb-10 space-y-4 max-w-2xl">
-          <span className="eyebrow">The team</span>
-          <h2 className="text-gradient-primary text-4xl font-black">Built by people who grew up near the problem</h2>
-        </div>
-        <div className="flex flex-wrap justify-center gap-5">
-          {team.map(({ name, role, bio }) => (
-            <Card key={name} className="glass-panel hover-lift glass-panel w-full max-w-xs text-left">
-              <CardContent className="p-6 space-y-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground text-xl font-black">
-                  {name.charAt(0)}
-                </div>
-                <div className="space-y-1">
-                  <p className="font-black text-lg">{name}</p>
-                  <p className="text-xs uppercase tracking-[0.15em] text-primary font-semibold">{role}</p>
-                </div>
-                <p className="text-sm text-muted-foreground leading-5">{bio}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="section-shell pt-0">
         <Card className="glass-panel hover-lift glass-panel overflow-hidden">
@@ -190,7 +133,7 @@ const About = () => {
               <Leaf className="h-8 w-8" />
             </div>
             <h2 className="text-gradient-primary text-4xl font-black max-w-xl mx-auto">Ready to trade without the middleman?</h2>
-            <p className="text-muted-foreground max-w-md mx-auto leading-7">Join 312 farmers and 80+ buyers already using AgroDirect to build fairer agricultural trade.</p>
+            <p className="text-muted-foreground max-w-md mx-auto leading-7">Farmers list for free. Buyers pay into escrow and release it when the produce arrives.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button asChild size="xl" className="hover-lift rounded-full gap-2">
                 <Link to="/signup">Get started free <ArrowRight className="h-4 w-4" /></Link>

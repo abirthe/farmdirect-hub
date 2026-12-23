@@ -247,7 +247,7 @@ const AuthForm = ({ mode }: AuthFormProps) => {
                 <Input
                   id="password"
                   type={showPass ? "text" : "password"}
-                  placeholder="••••••••"
+                  placeholder="At least 8 characters"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   className="pl-10 pr-10 h-12 rounded-xl border-border/60 bg-card/50 hover:bg-card/80 focus-visible:ring-primary/50 focus-visible:border-primary transition-all duration-300"

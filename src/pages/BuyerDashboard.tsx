@@ -65,7 +65,7 @@ const BuyerDashboard = () => {
   const dynamicOrders: BuyerOrderSummary[] = dbOrders.map((o) => ({
     id: `#ORD-${o.id.substring(0, 4).toUpperCase()}`,
     crop: o.listings?.crop_cycles?.crop_type || "Crop",
-    farm: o.listings?.crop_cycles?.farms?.farm_name || "Verified Farm",
+    farm: o.listings?.crop_cycles?.farms?.farm_name || "Unnamed farm",
     qty: `${o.qty_purchased}t`,
     price: <><CurrencyDisplay amount={o.total_price / o.qty_purchased} />/t</>,
     total: <CurrencyDisplay amount={o.total_price} />,
@@ -180,7 +180,13 @@ const BuyerDashboard = () => {
         <DemandForecastPanel />
 
         {/* Supplier Quality */}
-        <SupplierPerformanceList />
+        <SupplierPerformanceList
+          orders={dbOrders.map((o) => ({
+            farm: o.listings?.crop_cycles?.farms?.farm_name || "Unnamed farm",
+            crop: o.listings?.crop_cycles?.crop_type || "Crop",
+            status: o.status,
+          }))}
+        />
       </div>
     </div>
   );

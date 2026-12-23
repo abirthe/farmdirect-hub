@@ -1,0 +1,5 @@
+{
+  "_note": "Off in the seller's own install. scripts/package.mjs turns it on in the copy buyers download. See docs/PAYMENT-AND-LICENCE-SYSTEM.md.",
+  "enforce": false,
+  "seat_url": ""
+}

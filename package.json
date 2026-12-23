@@ -1,16 +1,21 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "farmdirect-hub",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prebuild": "node scripts/licence-check.mjs",
+    "licence": "node scripts/licence-check.mjs",
+    "test:licence": "node --test scripts/licence-check.test.mjs",
+    "package": "node scripts/package.mjs"
   },
   "dependencies": {
     "@geoman-io/leaflet-geoman-free": "^2.19.2",

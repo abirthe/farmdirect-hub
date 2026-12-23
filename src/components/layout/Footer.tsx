@@ -5,36 +5,43 @@ import { Separator } from "@/components/ui/separator";
 const footerLinks = {
   Platform: [
     { label: "Marketplace", href: "/marketplace" },
-    { label: "Commodity Reports", href: "/reports" },
+    { label: "Commodity reports", href: "/reports" },
     { label: "Escrow", href: "/escrow/demo" },
     { label: "Monitoring", href: "/farmer" },
-    { label: "Batch QR Trace", href: "/trace" },
+    { label: "Batch QR trace", href: "/trace" },
   ],
   Farmers: [
     { label: "Dashboard", href: "/farmer" },
-    { label: "Register Farm", href: "/farmer/register" },
-    { label: "Yield Forecast", href: "/farmer" },
-    { label: "Satellite Alerts", href: "/farmer" },
+    { label: "Register farm", href: "/farmer/register" },
+    { label: "Yield forecast", href: "/farmer" },
+    { label: "Satellite alerts", href: "/farmer" },
   ],
   Buyers: [
-    { label: "Browse Listings", href: "/marketplace" },
-    { label: "Buyer Dashboard", href: "/buyer" },
-    { label: "Bulk Filters", href: "/marketplace" },
-    { label: "Quality Certs", href: "/marketplace" },
+    { label: "Browse listings", href: "/marketplace" },
+    { label: "Buyer dashboard", href: "/buyer" },
+    { label: "Bulk filters", href: "/marketplace" },
+    { label: "Quality certificates", href: "/marketplace" },
   ],
   Company: [
     { label: "About", href: "/about" },
     { label: "Mission", href: "/about" },
     { label: "Contact", href: "/about" },
-    { label: "Sign Up", href: "/signup" },
+    { label: "Sign up", href: "/signup" },
   ],
 };
 
+// Shown only when the operator sets the matching VITE_SOCIAL_* address in .env.
 const socialLinks = [
-  { icon: Twitter, label: "Twitter / X", href: "/" },
-  { icon: Instagram, label: "Instagram", href: "/" },
-  { icon: Linkedin, label: "LinkedIn", href: "/" },
-  { icon: Github, label: "GitHub", href: "/" },
+  { icon: Twitter, label: "Twitter / X", href: import.meta.env.VITE_SOCIAL_X },
+  { icon: Instagram, label: "Instagram", href: import.meta.env.VITE_SOCIAL_INSTAGRAM },
+  { icon: Linkedin, label: "LinkedIn", href: import.meta.env.VITE_SOCIAL_LINKEDIN },
+  { icon: Github, label: "GitHub", href: import.meta.env.VITE_SOCIAL_GITHUB },
+].filter((s): s is typeof s & { href: string } => typeof s.href === "string" && /^https?:\/\//.test(s.href));
+
+const legalLinks = [
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Terms of service", href: "/terms" },
+  { label: "Cookie policy", href: "/cookies" },
 ];
 
 const Footer = () => {
@@ -58,18 +65,22 @@ const Footer = () => {
               Turning field boundaries, crop signals, and market pricing into a direct trade engine — eliminating middlemen from agriculture.
             </p>
             {/* Social */}
-            <div className="flex items-center gap-3">
-              {socialLinks.map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-card text-muted-foreground transition-all duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="flex items-center gap-3">
+                {socialLinks.map(({ icon: Icon, label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-card text-muted-foreground transition-all duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Link Columns */}
@@ -100,9 +111,11 @@ const Footer = () => {
             © 2026 AgroDirect. Building the infrastructure for fair agricultural trade.
           </p>
           <div className="flex items-center gap-4">
-            <a href="/" className="text-xs text-muted-foreground hover:text-primary transition-colors duration-150">Privacy Policy</a>
-            <a href="/" className="text-xs text-muted-foreground hover:text-primary transition-colors duration-150">Terms of Service</a>
-            <a href="/" className="text-xs text-muted-foreground hover:text-primary transition-colors duration-150">Cookie Policy</a>
+            {legalLinks.map(({ label, href }) => (
+              <Link key={href} to={href} className="text-xs text-muted-foreground hover:text-primary transition-colors duration-150">
+                {label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

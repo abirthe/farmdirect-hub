@@ -4,8 +4,7 @@ import { BuyerForwardBoard } from "@/features/forward/components/BuyerForwardBoa
 import { FarmerForwardPanel } from "@/features/forward/components/FarmerForwardPanel";
 
 export default function ForwardContractsPage() {
-  const { user } = useAuth();
-  const role = user?.user_metadata?.role;
+  const { user, role: effectiveRole } = useAuth();
 
   return (
     <main className="container max-w-3xl space-y-6 py-24">

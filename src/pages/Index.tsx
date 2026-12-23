@@ -51,7 +51,7 @@ const Index = () => {
         <div className="section-shell relative flex min-h-screen flex-col pt-28 pb-12 md:pt-32 md:pb-16">
           <div className="relative z-10 grid flex-1 items-end gap-10 py-4 md:py-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             <div className="max-w-3xl space-y-6 md:space-y-8">
-              <span className="eyebrow border-white/20 bg-white/10 text-white backdrop-blur-sm">Decentralized agriculture platform</span>
+              <span className="eyebrow border-white/20 bg-white/10 text-white backdrop-blur-sm">Direct farm-to-buyer trade</span>
               <div className="space-y-4 md:space-y-6">
                 <h1 className="max-w-4xl text-5xl font-black leading-[0.95] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem] text-gradient-primary">
                   Help farmers map land, predict yield, and sell without exploitation.
@@ -73,8 +73,8 @@ const Index = () => {
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
                 {heroStats.map((item) => (
-                  <div key={item.label} className="glass-panel p-4 text-white">
-                    <p className="text-xs uppercase tracking-[0.18em] text-white/70">{item.label}</p>
+                  <div key={item.label} className="rounded-[calc(var(--radius)+0.5rem)] border border-white/15 bg-black/40 p-4 text-white backdrop-blur-md">
+                    <p className="text-xs uppercase tracking-[0.18em] text-white/80">{item.label}</p>
                     <p className="mt-2 text-2xl font-black md:text-3xl text-white">{item.value}</p>
                   </div>
                 ))}
@@ -85,7 +85,7 @@ const Index = () => {
               <CardContent className="space-y-6 p-6 md:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Live field board</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Example field board</p>
                     <h2 className="mt-2 text-3xl font-black">Bogra maize cluster</h2>
                   </div>
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground shadow-soft motion-safe:animate-float" aria-hidden="true">
@@ -161,7 +161,7 @@ const Index = () => {
             <span className="eyebrow">Join the platform</span>
             <h2 className="text-4xl md:text-5xl font-black max-w-2xl mx-auto">Ready to trade without the middleman?</h2>
             <p className="text-muted-foreground max-w-lg mx-auto leading-7">
-              Join 312 farmers and 80+ buyers already using AgroDirect to build fairer, more transparent agricultural trade.
+              Farmers list for free. Buyers pay into escrow and release it when the produce arrives.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button asChild size="xl" className="rounded-full gap-2">

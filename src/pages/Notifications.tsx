@@ -9,44 +9,18 @@ import { Separator } from "@/components/ui/separator";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/contexts/AuthContext";
 
-const INBOX: Record<string, unknown>[] = [
-  {
-    id: 1,
-    type: "alert",
-    title: "NDVI Health Alert: Rajshahi Cluster",
-    body: "Canopy density dropped by 4% in Sector B. Early signs of potential moisture stress detected by satellite imagery.",
-    time: "2 hours ago",
-    read: false,
-    action: "View Field Map",
-    link: "/farmer/yield/001"
-  },
-  {
-    id: 2,
-    type: "success",
-    title: "Escrow funds locked",
-    body: <>Bengal Agro Ltd has locked <CurrencyDisplay amount={3816} /> into escrow for your listed 12t of maize. Prepare harvest for delivery on Mar 19.</>,
-    time: "1 day ago",
-    read: false,
-    action: "View Transaction",
-    link: "/escrow/lst-001"
-  },
-  {
-    id: 3,
-    type: "info",
-    title: "Market Price Update",
-    body: <>The floor price for Grade A Maize in Rajshahi Division has risen to <CurrencyDisplay amount={318} />/t (+2% this week).</>,
-    time: "3 days ago",
-    read: true,
-  },
-  {
-    id: 4,
-    type: "sys",
-    title: "Account Verifications Approved",
-    body: "Your submitted land title and identification have been approved by AgroDirect admins.",
-    time: "1 week ago",
-    read: true,
-  }
-];
+type NotifType = "alert" | "success" | "info" | "sys";
+
+interface InboxItem {
+  id: string;
+  type: NotifType;
+  title: string;
+  body: string;
+  time: string;
+  read: boolean;
+  action?: string;
+  link?: string;
+}
 
 const NotifTypeStyles = {
   alert: "bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-800",
@@ -64,7 +38,7 @@ const NotifTypeIcon = {
 
 const Notifications = () => {
   const { user } = useAuth();
-  const [inbox, setInbox] = useState(INBOX);
+  const [inbox, setInbox] = useState<InboxItem[]>([]);
 
   useEffect(() => {
     const fetchLiveEvents = async () => {
@@ -77,18 +51,18 @@ const Notifications = () => {
           .limit(5);
 
         if (orders && orders.length > 0) {
-          const liveItems = orders.map((o, idx) => ({
+          const liveItems: InboxItem[] = orders.map((o, idx) => ({
             id: `ord-${o.id}`,
-            type: o.status === "ESCROW_LOCKED" ? "success" : o.status === "DISPUTED" ? "alert" : "info",
-            title: `Order #${o.id.substring(0, 6).toUpperCase()} ${o.status.replace("_", " ")}`,
-            body: `Transaction update: order status is currently ${o.status}. Escrow protection active.`,
+            type: (o.status === "ESCROW_LOCKED" ? "success" : o.status === "DISPUTED" ? "alert" : "info") as NotifType,
+            title: `Order #${o.id.substring(0, 6).toUpperCase()}: ${o.status.replace(/_/g, " ").toLowerCase()}`,
+            body: `This order is now ${o.status.replace(/_/g, " ").toLowerCase()}.`,
             time: new Date(o.created_at).toLocaleDateString(),
             read: idx > 1,
             action: "View Order",
             link: `/escrow/${o.id}`,
           }));
 
-          setInbox((prev) => [...liveItems, ...prev]);
+          setInbox(liveItems);
         }
       } catch (err) {
         console.warn("Could not load live notifications:", err);
@@ -132,8 +106,8 @@ const Notifications = () => {
 
       <div className="container py-8 max-w-4xl space-y-4">
         {inbox.map((item, index) => {
-          const Icon = NotifTypeIcon[item.type as keyof typeof NotifTypeIcon];
-          const badgeClass = NotifTypeStyles[item.type as keyof typeof NotifTypeStyles];
+          const Icon = NotifTypeIcon[item.type];
+          const badgeClass = NotifTypeStyles[item.type];
           
           return (
             <Card key={item.id} className={`glass-panel hover-lift glass-panel overflow-hidden transition-all ${item.read ? "opacity-75 bg-muted/20" : "bg-card/80"}`}>
@@ -177,7 +151,7 @@ const Notifications = () => {
         {/* Empty state / End of inbox */}
         <div className="py-12 text-center text-muted-foreground space-y-3">
           <CheckCircle2 className="h-10 w-10 mx-auto opacity-20" />
-          <p className="text-sm">You're all caught up</p>
+          <p className="text-sm">{inbox.length ? "You're all caught up" : "Updates about your orders, payments and disputes will appear here."}</p>
         </div>
       </div>
     </div>

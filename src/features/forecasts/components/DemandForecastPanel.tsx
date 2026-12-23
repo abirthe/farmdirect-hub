@@ -1,4 +1,5 @@
 // Demand forecast panel showing regional crop shortages, macroeconomic supply-demand trends, and price advisories.
+import { featureOn } from "@/lib/features";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { TrendingUp, AlertTriangle, ArrowUpRight, ArrowDownRight, Compass, Filter, Sparkles, Building2 } from "lucide-react";
@@ -172,7 +173,8 @@ export function DemandForecastPanel() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-end gap-2 pt-1">
+                    {featureOn("rfq") && featureOn("forward") && (
+<div className="flex items-center justify-end gap-2 pt-1">
                       <Button asChild size="sm" variant="outline" className="hover-lift h-8 text-xs rounded-full gap-1">
                         <Link to="/rfq">
                           <Sparkles className="h-3.5 w-3.5 text-primary" /> Post RFQ
@@ -182,6 +184,7 @@ export function DemandForecastPanel() {
                         <Link to="/forward">Explore Forwards</Link>
                       </Button>
                     </div>
+)}
                   </div>
                 </div>
               );

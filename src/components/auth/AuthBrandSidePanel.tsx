@@ -17,7 +17,7 @@ export function AuthBrandSidePanel() {
       <div className="relative z-10 space-y-6">
         <div className="space-y-3">
           <span className="eyebrow text-white border-white/20 bg-white/10 backdrop-blur-sm">
-            Decentralized agriculture
+            Direct farm-to-buyer trade
           </span>
           <h2 className="text-gradient-primary text-4xl font-black text-white leading-tight">
             The direct trade engine for growers and buyers.
@@ -28,9 +28,9 @@ export function AuthBrandSidePanel() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: "Mapped hectares", value: "14.2k" },
-            { label: "Price uplift", value: "+27%" },
-            { label: "Accuracy", value: "±8.6%" },
+            { label: "Every order", value: "Escrow" },
+            { label: "Field mapping", value: "GIS" },
+            { label: "Local payments", value: "bKash" },
           ].map((s) => (
             <div
               key={s.label}

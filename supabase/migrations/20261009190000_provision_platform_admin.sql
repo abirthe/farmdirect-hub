@@ -1,31 +1,29 @@
--- Migration: Auto-provision designated platform administrator
--- Designates md.abirsharif68@gmail.com as verified platform administrator with role 'ADMIN'.
--- Updates handle_new_user trigger and promotes existing user profile if already registered.
+-- Migration: new-user profile trigger (roles)
+-- New sign-ups become FARMER or BUYER (both PENDING until verified). There is no built-in
+-- administrator: after your first sign-up, promote your own account once in the SQL editor:
+--
+--   UPDATE public.users SET role = 'ADMIN', status = 'VERIFIED'
+--   WHERE id = (SELECT id FROM auth.users WHERE lower(email) = lower('you@your-company.example'));
 
--- 1. Update handle_new_user to recognize designated admin email
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE
   v_requested TEXT := upper(coalesce(new.raw_user_meta_data->>'role', 'FARMER'));
-  v_email TEXT := lower(coalesce(new.email, ''));
   v_role user_role;
   v_status platform_status;
 BEGIN
-  IF v_email = 'md.abirsharif68@gmail.com' THEN
-    v_role := 'ADMIN'::user_role;
-    v_status := 'VERIFIED'::platform_status;
-  ELSIF v_requested = 'BUYER' THEN
+  -- Signup metadata is chosen by the visitor: it can ask for BUYER or FARMER, never ADMIN.
+  IF v_requested = 'BUYER' THEN
     v_role := 'BUYER'::user_role;
-    v_status := 'PENDING'::platform_status;
   ELSE
     v_role := 'FARMER'::user_role;
-    v_status := 'PENDING'::platform_status;
   END IF;
+  v_status := 'PENDING'::platform_status;
 
   INSERT INTO public.users (id, full_name, role, status)
   VALUES (
     new.id,
-    coalesce(new.raw_user_meta_data->>'full_name', 'AgroDirect Admin'),
+    coalesce(new.raw_user_meta_data->>'full_name', 'New member'),
     v_role,
     v_status
   )
@@ -35,26 +33,5 @@ BEGIN
         updated_at = NOW();
 
   RETURN new;
-END;
-$$;
-
--- 2. Promote user profile if md.abirsharif68@gmail.com is already registered in auth.users
-DO $$
-DECLARE
-  v_admin_id UUID;
-BEGIN
-  SELECT id INTO v_admin_id
-  FROM auth.users
-  WHERE lower(email) = 'md.abirsharif68@gmail.com'
-  LIMIT 1;
-
-  IF v_admin_id IS NOT NULL THEN
-    INSERT INTO public.users (id, full_name, role, status)
-    VALUES (v_admin_id, 'Md. Abir Sharif', 'ADMIN', 'VERIFIED')
-    ON CONFLICT (id) DO UPDATE
-      SET role = 'ADMIN',
-          status = 'VERIFIED',
-          updated_at = NOW();
-  END IF;
 END;
 $$;

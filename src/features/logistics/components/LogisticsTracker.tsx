@@ -200,7 +200,8 @@ export function LogisticsTracker({
               </div>
             </div>
 
-            {isFarmerOrAdmin && (
+            {/* Moves the truck with a made-up position: only when VITE_ENABLE_DEMO_TOOLS=true (never in production) */}
+            {isFarmerOrAdmin && import.meta.env.VITE_ENABLE_DEMO_TOOLS === "true" && (
               <div className="flex justify-end pt-2 border-t">
                 <Button size="sm"
                   variant="outline"
@@ -209,7 +210,7 @@ export function LogisticsTracker({
                   onClick={onSimulatePing}
                 >
                   <Radio className="h-3.5 w-3.5 text-primary animate-pulse" />
-                  {updateGps.isPending ? "Broadcasting…" : "Simulate GPS Telemetry Ping"}
+                  {updateGps.isPending ? "Broadcasting…" : "Send test position"}
                 </Button>
               </div>
             )}

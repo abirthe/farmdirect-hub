@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmDirect Hub: a farm-to-buyer marketplace with escrow you can run yourself</title>
+<meta name="description" content="FarmDirect Hub is the source code of a produce marketplace: farmers map fields and list harvests, buyers order, payment is held in escrow until delivery is confirmed, and an admin settles disputes. Runs on your own Supabase project.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FarmDirect Hub: farm-to-buyer trade with escrow">
+<meta property="og:description" content="Farmers list harvests, buyers order, money waits in escrow until delivery is confirmed. Source code, one-time licence.">
+<meta property="og:image" content="img/home.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231E3B2A'/%3E%3Cpath d='M16 25V12M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zm0-2c4 0 6-3 6-6-4 0-6 2-6 6z' stroke='%23E9B949' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="demo.js" defer></script>
+<script src="pricing.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="#top"><span class="sprout" aria-hidden="true"></span>FarmDirect Hub</a>
+  <nav aria-label="Sections"><a href="#trade">Follow a trade</a><a href="#inside">What's inside</a><a href="#get">Get it</a><a href="#faq">Questions</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1>Farmers get paid for what they deliver. Buyers pay for what arrives.</h1>
+      <p class="lead">FarmDirect Hub is the source code of a produce marketplace. Farmers map their fields and list harvests, buyers order, and the money waits in escrow until the buyer confirms delivery. If the weight or quality is wrong, an admin settles the dispute.</p>
+    </div>
+  </section>
+
+  <section class="trade" id="trade" aria-labelledby="trade-title">
+    <div class="wrap trade-grid">
+      <div class="order-card">
+        <h2 id="trade-title">Follow one trade</h2>
+        <p class="sub">Press each step as the person named on it. This mirrors the order states in the app.</p>
+        <dl class="lot">
+          <div><dt>Lot</dt><dd>Diamond potatoes, grade A</dd></div>
+          <div><dt>From</dt><dd>A farm near Bogura, 2.4 ha mapped</dd></div>
+          <div><dt>Quantity</dt><dd>500 kg at ৳28 a kg</dd></div>
+          <div><dt>Total</dt><dd class="total">৳14,000</dd></div>
+        </dl>
+        <div class="purse" aria-label="Where the money is">
+          <div class="slot" data-slot="buyer"><span>Buyer</span></div>
+          <div class="slot" data-slot="escrow"><span>Escrow</span></div>
+          <div class="slot" data-slot="farmer"><span>Farmer</span></div>
+          <div class="coin" id="coin" aria-hidden="true">৳14,000</div>
+        </div>
+        <p class="where" id="where" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="steps-col">
+        <ol class="timeline" id="timeline"></ol>
+        <div class="controls">
+          <button type="button" class="btn go" id="next"></button>
+          <button type="button" class="btn" id="dispute" hidden>Buyer: report a weight problem</button>
+          <button type="button" class="btn ghost" id="restart" hidden>Start again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="inside">
+    <div class="wrap">
+      <h2>What's inside</h2>
+      <div class="roles">
+        <article>
+          <h3>For farmers</h3>
+          <ul><li>Draw field boundaries on a satellite map; the area is measured for you</li><li>Record crops and list harvests with grade, price and quantity</li><li>See orders, confirm dispatch and get paid on release</li></ul>
+        </article>
+        <article>
+          <h3>For buyers</h3>
+          <ul><li>Browse live listings and sort by price or newest</li><li>Pay by bKash and track each order to delivery</li><li>Confirm delivery or open a dispute: weight, quality or non-delivery</li></ul>
+        </article>
+        <article>
+          <h3>For the admin</h3>
+          <ul><li>Verify bKash transaction IDs before escrow locks</li><li>Approve farmers, suspend listings, resolve disputes with refund or release</li><li>Every action is written to an audit log</li></ul>
+        </article>
+      </div>
+      <p class="modules"><strong>Optional modules</strong>, off until you turn them on: requests for quotes, forward contracts, financing, yield forecasts and reports.</p>
+      <figure class="shot">
+        <img src="img/home.jpg" alt="The FarmDirect home page: a headline over an aerial photo of fields, with an example field board showing crop health, weather risk and escrow readiness" width="925" height="578" loading="lazy">
+        <figcaption>The public home page. The brand name, colours and copy are yours to change.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap two">
+      <div>
+        <h2>Built to hand over</h2>
+        <ul class="facts">
+          <li>React, TypeScript, Tailwind and Supabase, with row level security in the database</li>
+          <li>Roles come from the database only; nobody can sign up as an admin</li>
+          <li>122 automated tests, lint and type checks in CI</li>
+          <li>Deploys as a static site to Vercel or any host</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What you need</h2>
+        <ul class="facts">
+          <li>A Supabase project (the free plan is enough to start)</li>
+          <li>A static host such as Vercel</li>
+          <li>A bKash merchant or personal number for payments, or your own payment gateway agreement</li>
+          <li>Someone comfortable running SQL migrations, about an hour</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seller spot: links and price come from config.js. Nothing here is hard-coded. -->
+  <section class="band" id="get">
+    <div class="wrap get">
+      <div>
+        <h2>Pick a licence</h2>
+        <p class="lead">Self-hosted source code for a farm-to-buyer marketplace, with a one-time price and no commission on sales. Each licence runs one deployment on your own Supabase project: your marketplace, or one client's, under your brand.</p>
+      </div>
+      <div class="price-card" data-single-price>
+        <p class="price" data-seller-text="price"></p>
+        <p class="price-note" data-seller-text="priceNote"></p>
+        <p class="cta"><a class="btn go" data-seller-link="buyUrl" href="#get">Buy the licence</a><a class="btn" data-seller-link="contactUrl" href="#get">Ask a question</a><a class="btn" data-seller-link="liveDemoUrl" href="#get">Open the live demo</a></p>
+        <p class="setup-hint" hidden>Add your checkout and contact links in <code>config.js</code> to show the buttons.</p>
+      </div>
+    </div>
+    <div class="wrap"><div class="tiers" data-tiers hidden></div><p class="tiers-foot" data-seller-text="tiersFoot"></p><p class="setup-hint tiers-hint" hidden>Add a <code>buyUrl</code> to each tier in <code>config.js</code> (one Gumroad product or variant per tier).</p></div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      <details><summary>Does it take payments automatically?</summary><p>Not out of the box. Buyers pay by bKash and enter the transaction ID; an admin checks it and locks the escrow. Connecting a payment gateway is your own agreement with that provider.</p></details>
+      <details><summary>Who holds the money in escrow?</summary><p>You do, as the marketplace operator. The app records where each order stands; releasing or refunding the money is done by you through your payment account.</p></details>
+      <details><summary>Can I rename it and use my own brand?</summary><p>Yes. The name, logo, colours and copy are yours to change.</p></details>
+      <details><summary>Does it work outside Bangladesh?</summary><p>Yes, with one change. The examples, currency and the bKash payment step ship set up for Bangladesh. The marketplace, escrow states, disputes and maps work anywhere: you set your currency and swap the payment step for your local mobile wallet or bank transfer (M-Pesa, GCash, UPI and similar work the same way: buyer pays, enters the reference, admin checks it). The Professional and Agency tiers include help with that step.</p></details>
+      <details><summary>What happens if the licence check can't reach the server?</summary><p>Builds go on for 14 days after the last good check. Without a valid key you can still develop, test and run the app; you can't build a new release.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-seller-text="productName">FarmDirect Hub</span>
+  <a data-seller-link="contactUrl" href="#get">Contact</a>
+</footer>
+</body>
+</html>
