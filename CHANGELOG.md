@@ -12,6 +12,7 @@
 
 ### Changed
 
+- Sales page: upcoming steps in "Follow one trade" use a muted colour that passes WCAG AA (2.59 → 4.64:1) instead of 45% opacity.
 - Build tooling: Vite 8, Vitest 5, Zod 4, React Router 7. CI on Node 22; lint fails on any warning.
 - Packager writes real zip files on Linux (CI) as well as Windows.
 

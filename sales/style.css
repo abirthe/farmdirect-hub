@@ -63,7 +63,8 @@ code{background:#ffffff22;padding:1px 6px;border-radius:4px}
 .timeline li:last-child::before{display:none}
 .timeline .dot{position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--sky);display:grid;place-items:center;font:800 13px var(--display);color:var(--soft)}
 .timeline .who{display:block;font-size:13px;font-weight:600;color:var(--soft)}
-.timeline .what{display:block;font:800 19px/1.2 var(--display);color:var(--ink);opacity:.45}
+.timeline .what{display:block;font:800 19px/1.2 var(--display);color:#526353}
+.timeline li.done .what,.timeline li.now .what{color:var(--ink)}
 .timeline .state{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:#ffffff80;color:var(--soft)}
 .timeline .why{display:none;margin-top:4px;font-size:15px}
 .timeline li.done .dot{background:var(--field);border-color:var(--field);color:var(--maize)}
