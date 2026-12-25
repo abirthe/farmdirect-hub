@@ -48,6 +48,9 @@ function calculateHaversineDistance(origin: LatLng, dest: LatLng): number {
 /**
  * Fetches driving transit route from public OSRM router
  */
+/** The public OSRM server can be slow or rate-limited; give up and use the fallback after this. */
+export const OSRM_TIMEOUT_MS = 8000;
+
 export async function getDrivingRoute(
   origin: LatLng,
   destination: LatLng
@@ -55,7 +58,7 @@ export async function getDrivingRoute(
   const url = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${destination.lng},${destination.lat}?overview=full&geometries=geojson`;
 
   try {
-    const res = await fetch(url, { cache: "force-cache" });
+    const res = await fetch(url, { cache: "force-cache", signal: AbortSignal.timeout(OSRM_TIMEOUT_MS) });
     if (!res.ok) {
       throw new Error(`OSRM API error: status ${res.status}`);
     }

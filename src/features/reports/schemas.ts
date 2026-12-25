@@ -35,7 +35,7 @@ export const commodityReportSchema = z.object({
   summary: z.string(),
   tier: accessTierSchema,
   price_usd: z.coerce.number(),
-  metrics: reportMetricsSchema.or(z.record(z.any())),
+  metrics: reportMetricsSchema.or(z.record(z.string(), z.any())),
   download_count: z.coerce.number(),
   created_at: z.string(),
 });

@@ -1,0 +1,44 @@
+# Builds the buyer zip from a version tag (v1.2.3) after the full CI gate, and attaches it to a
+# GitHub release. The zip on Gumroad must be one of these files, never a local build.
+# Needs: repository variable SEAT_URL (https://.../api/seat) and secret PRIVATE_TERMS (the lines of
+# sales/private-terms.txt, so the privacy guard runs in CI too).
+name: release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_SUPABASE_URL: https://ci-placeholder.supabase.co
+      VITE_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint -- --max-warnings=0
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:licence
+      - run: npm run build
+      - name: Privacy terms
+        env:
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+        run: |
+          if [ -z "$PRIVATE_TERMS" ]; then echo "::error::Set the PRIVATE_TERMS secret: the zip is never built without the privacy guard."; exit 1; fi
+          printf '%s\n' "$PRIVATE_TERMS" > sales/private-terms.txt
+      - name: Build the buyer zip
+        run: npm run package -- --seat-url "${{ vars.SEAT_URL }}"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum dist-zip/*.zip > dist-zip/SHA256SUMS
+          notes=$(awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" dist-zip/*.zip dist-zip/SHA256SUMS --title "$GITHUB_REF_NAME" --notes "${notes:-See CHANGELOG.md}"

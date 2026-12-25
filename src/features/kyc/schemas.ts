@@ -38,7 +38,7 @@ export const kycVerificationSchema = z.object({
   document_url: z.string().nullable().optional(),
   status: kycStatusSchema,
   automated_score: z.coerce.number(),
-  automated_checks: automatedChecksSchema.or(z.record(z.any())),
+  automated_checks: automatedChecksSchema.or(z.record(z.string(), z.any())),
   rejection_reason: z.string().nullable().optional(),
   reviewer_notes: z.string().nullable().optional(),
   verified_at: z.string().nullable().optional(),

@@ -37,7 +37,7 @@ export async function fetchFarmNdvi(lat: number, lng: number): Promise<FarmNdviT
   url.searchParams.set("timezone", "auto");
 
   try {
-    const res = await fetch(url.toString(), { cache: "no-store" });
+    const res = await fetch(url.toString(), { cache: "no-store", signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error(`Weather telemetry error: ${res.status}`);
 
     const data = await res.json();
