@@ -1,6 +1,21 @@
 # Changelog
 
 ## Unreleased
+
+### Added
+
+- Security workflow: gitleaks secret scan of the full git history and a dependency audit at high severity, on every push, pull request and weekly.
+- Dependabot: grouped weekly minor and patch updates.
+- `docs/RUNBOOK.md` (deploy, rollback, restore, key rotation, provider outage, incident) and `docs/SECURITY.md` (OWASP ASVS 5.0 level 1 checklist).
+- Release workflow from version tags, as in the Store.
+- Nightly encrypted database backup workflow (`backup.yml`), kept 30 days.
+
+### Changed
+
+- Sales page: upcoming steps in "Follow one trade" use a muted colour that passes WCAG AA (2.59 → 4.64:1) instead of 45% opacity.
+- Build tooling: Vite 8, Vitest 5, Zod 4, React Router 7. CI on Node 22; lint fails on any warning.
+- Packager writes real zip files on Linux (CI) as well as Windows.
+
 - Admin audit log is now tamper-evident: SHA-256 hash chain, UPDATE/DELETE/TRUNCATE blocked by trigger, admin `verify_audit_chain()` RPC, and an "Audit Log" tab in the admin dashboard.
 - Dynamic platform fees: admin-managed volume tiers (`fee_tiers`, `set_fee_tiers` RPC, audited), fee rate/amount snapshotted on every order by `place_order`, and a Fees tab in the admin dashboard.
 - Buyer RFQs and farmer bidding: `rfqs`/`rfq_bids` tables (RLS: bids private to bidder, RFQ owner, admin), RPCs `create_rfq`/`submit_bid`/`withdraw_bid`/`award_bid`/`cancel_rfq` (audited, notify), `/rfq` page for buyers and farmers.

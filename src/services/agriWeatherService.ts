@@ -82,7 +82,7 @@ export async function fetchAgriMicroclimate(lat: number, lng: number, locationNa
   url.searchParams.set('timezone', 'auto');
 
   try {
-    const res = await fetch(url.toString(), { cache: 'no-store' });
+    const res = await fetch(url.toString(), { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     if (!res.ok) {
       throw new Error(`Open-Meteo API response error: ${res.status}`);
     }

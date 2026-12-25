@@ -1,0 +1,24 @@
+# One grouped pull request per ecosystem each week for minor and patch updates.
+# Major updates and security fixes arrive as their own pull requests.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      github_actions:
+        patterns: ["*"]
+        update-types: [minor, patch]

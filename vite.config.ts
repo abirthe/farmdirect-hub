@@ -23,14 +23,17 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     chunkSizeWarningLimit: 1000,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom", "react-router-dom"],
-          query: ["@tanstack/react-query"],
-          charts: ["recharts"],
-          maps: ["leaflet", "@geoman-io/leaflet-geoman-free"],
-          ui: ["@radix-ui/react-dialog", "@radix-ui/react-tooltip", "@radix-ui/react-popover"],
+        // Vite 8 (Rolldown): named vendor chunks, matched on the module path.
+        codeSplitting: {
+          groups: [
+            { name: "vendor", test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/, priority: 30 },
+            { name: "query", test: /node_modules[\\/]@tanstack[\\/]react-query/, priority: 25 },
+            { name: "charts", test: /node_modules[\\/](recharts|d3-[^\\/]+|victory-vendor)[\\/]/, priority: 20 },
+            { name: "maps", test: /node_modules[\\/](leaflet|@geoman-io)[\\/]/, priority: 20 },
+            { name: "ui", test: /node_modules[\\/]@radix-ui[\\/]/, priority: 15 },
+          ],
         },
       },
     },

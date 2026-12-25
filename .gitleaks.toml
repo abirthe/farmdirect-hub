@@ -1,0 +1,11 @@
+# gitleaks settings: the default rules, plus paths that hold no real secrets.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Build output, lockfiles and example env files"
+paths = [
+  '''(^|/)package-lock\.json$''',
+  '''(^|/)\.env\.example$''',
+  '''(^|/)(dist|dist-zip|public|node_modules)/''',
+]

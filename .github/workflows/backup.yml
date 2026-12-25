@@ -1,0 +1,44 @@
+# Nightly encrypted database backup, kept 30 days as a private workflow artifact.
+# Needs two repository secrets: SUPABASE_DB_URL (a direct Postgres connection string, read-only role
+# recommended) and BACKUP_PASSPHRASE (kept in the password manager too, or the dumps are useless).
+# Restore steps and the drill log: docs/RUNBOOK.md, "Restore a backup".
+name: backup
+on:
+  schedule:
+    - cron: "40 21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check secrets
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$PASSPHRASE" ]; then
+            echo "::error::Set SUPABASE_DB_URL and BACKUP_PASSPHRASE to turn backups on."; exit 1
+          fi
+      - name: Install the Postgres 17 client
+        run: |
+          sudo apt-get install -y -q postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -q postgresql-client-17
+      - name: Dump and encrypt
+        run: |
+          set -euo pipefail
+          stamp=$(date -u +%Y%m%dT%H%MZ)
+          /usr/lib/postgresql/17/bin/pg_dump "$DB_URL" --format=custom --no-owner --no-privileges --file=db.dump
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PASSPHRASE" --symmetric --cipher-algo AES256 -o "db-$stamp.dump.gpg" db.dump
+          sha256sum "db-$stamp.dump.gpg" > "db-$stamp.sha256"
+          rm db.dump
+          ls -l db-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-${{ github.run_id }}
+          path: db-*
+          retention-days: 30
+          if-no-files-found: error

@@ -15,7 +15,7 @@ export const underwritingPassportSchema = z.object({
   ndvi_stability_index: z.coerce.number(),
   weather_hazard_index: z.coerce.number(),
   passport_hash: z.string(),
-  metrics_snapshot: z.record(z.unknown()),
+  metrics_snapshot: z.record(z.string(), z.unknown()),
   created_at: z.string(),
 });
 export type UnderwritingPassport = z.infer<typeof underwritingPassportSchema>;

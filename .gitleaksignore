@@ -1,0 +1,15 @@
+# Reviewed gitleaks findings (2026-12-25). Each line is one historic finding, accepted for the
+# reason above it. A new secret, or this value in a new commit, still fails the scan.
+
+# Supabase anon key: public by design, ships in the browser bundle
+5c8f9ffcec46b63edc3292213ad53427b306c71f:src/lib/supabaseClient.ts:jwt:9
+
+# Supabase anon/publishable key in a workflow: public by design
+5c8f9ffcec46b63edc3292213ad53427b306c71f:.github/workflows/ci.yml:jwt:22
+8bcef5ce780fc6932ac6a9fb59851fd7d4252453:.github/workflows/ci.yml:generic-api-key:22
+
+# documentation example request
+e6bb502a9d6c2ab630bff8b3ad48747de7ecb08d:docs/PAYMENT-AND-LICENCE-SYSTEM.md:generic-api-key:69
+
+# test fixture (placeholder value)
+e6bb502a9d6c2ab630bff8b3ad48747de7ecb08d:scripts/licence-check.test.mjs:generic-api-key:5

@@ -7,7 +7,7 @@ export const auditEntrySchema = z.object({
   action: z.string(),
   entity: z.string(),
   entity_id: z.string().uuid(),
-  details: z.record(z.unknown()),
+  details: z.record(z.string(), z.unknown()),
   created_at: z.string(),
   row_hash: z.string().nullable(),
 });
